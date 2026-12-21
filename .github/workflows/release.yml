@@ -1,0 +1,37 @@
+name: release
+
+# a release tag v<major>.<minor>.<patch>[-<pre-release>]: CI on the tag, then the GitHub Release with the section of the
+# version in CHANGELOG.md as notes (README, "Releasing")
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: [ci]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Check the version and create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          base="${version%%-*}"
+          grep -qx "version = \"${base}\"" pyproject.toml || { echo "pyproject.toml is not at ${base}"; exit 1; }
+          awk -v head="## v${base} " 'index($0, head) == 1 {on = 1; next} on && /^## / {exit} on' CHANGELOG.md > notes.md
+          [ -s notes.md ] || { echo "CHANGELOG.md has no section ## v${base}"; exit 1; }
+          prerelease=()
+          if [[ "${GITHUB_REF_NAME}" == *-* ]]; then prerelease=(--prerelease); fi
+          gh release create "${GITHUB_REF_NAME}" "${prerelease[@]}" --title "cs-pre-commit-hooks ${version}" \
+            --notes-file notes.md

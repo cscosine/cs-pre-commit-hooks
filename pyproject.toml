@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cs-pre-commit-hooks"
+version = "1.0.0"
+description = "pre-commit hooks of cscosine: gersemi with the csCMake signatures, cscmake-lint"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+# gersemi pinned exactly: the layout of the CMake files must not change without a release of these hooks
+dependencies = ["gersemi==0.29.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pre-commit>=4", "ruff>=0.15", "mypy>=1.13"]
+
+[project.scripts]
+cscmake-lint = "cs_pre_commit_hooks.cmake_lint:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+py-modules = ["gersemi_cscmake"]
+packages = ["cs_pre_commit_hooks"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

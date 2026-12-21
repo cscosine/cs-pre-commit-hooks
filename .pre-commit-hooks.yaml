@@ -1,0 +1,22 @@
+# The hooks of cscosine, for the .pre-commit-config.yaml of a project:
+#   - repo: https://github.com/cscosine/cs-pre-commit-hooks
+#     rev: v1.0.0
+#     hooks:
+#       - id: gersemi-cscmake
+#       - id: cscmake-lint
+
+# gersemi lays out the CMake files (the project's .gersemirc, `extensions: [cscmake]`) with the signatures of the csCMake
+# commands; @VAR@ templates (*.cmake.in) included
+- id: gersemi-cscmake
+  name: gersemi (CMake layout, csCMake signatures)
+  entry: gersemi -i
+  language: python
+  files: (\.cmake|\.cmake\.in|CMakeLists\.txt)$
+  require_serial: true
+
+# the CMake rules of cscosine: lowercase names, a comment above every function and macro, size limits, line length
+- id: cscmake-lint
+  name: cscmake-lint (CMake rules)
+  entry: cscmake-lint
+  language: python
+  files: (\.cmake|\.cmake\.in|CMakeLists\.txt)$

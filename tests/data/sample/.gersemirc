@@ -1,0 +1,5 @@
+line_length: 120
+indent: 2
+list_expansion: favour-inlining
+extensions: [cscmake]
+warn_about_unknown_commands: false
