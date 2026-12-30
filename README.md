@@ -16,7 +16,7 @@ In the project's `.pre-commit-config.yaml` (the projects on
 
 ```yaml
 - repo: https://github.com/cscosine/cs-pre-commit-hooks
-  rev: v1.0.0
+  rev: v1.1.0
   hooks:
     - id: gersemi-cscmake
     - id: cscmake-lint
@@ -32,7 +32,7 @@ extensions: [cscmake]
 warn_about_unknown_commands: false
 ```
 
-Without pre-commit: `pip install "cs-pre-commit-hooks @ git+https://github.com/cscosine/cs-pre-commit-hooks@v1.0.0"`,
+Without pre-commit: `pip install "cs-pre-commit-hooks @ git+https://github.com/cscosine/cs-pre-commit-hooks@v1.1.0"`,
 then `gersemi -i <files>` and `cscmake-lint <files>`.
 
 ## The CMake rules (`cscmake-lint`)

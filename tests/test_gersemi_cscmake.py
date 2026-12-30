@@ -79,6 +79,29 @@ def test_the_target_settings_of_the_project_are_keywords(tmp_path: Path) -> None
     )
 
 
+def test_the_license_of_code_of_others_is_laid_out(tmp_path: Path) -> None:
+    (tmp_path / ".gersemirc").write_text(GERSEMIRC, encoding="utf-8")
+    (tmp_path / "CMakeLists.txt").write_text(
+        "cs_install_license(SPDX MIT)\n"
+        "cs_install_license(THIRD_PARTY miniz SPDX MIT VERSION 3.0.2 URL https://github.com/richgel999/miniz "
+        "FILES external/miniz/LICENSE COVERS external/miniz)\n",
+        encoding="utf-8",
+    )
+    result = _gersemi(tmp_path, "-i", "CMakeLists.txt")
+    assert result.returncode == 0, result.stderr
+    assert (tmp_path / "CMakeLists.txt").read_text(encoding="utf-8") == (
+        "cs_install_license(SPDX MIT)\n"
+        "cs_install_license(\n"
+        "  THIRD_PARTY miniz\n"
+        "  SPDX MIT\n"
+        "  VERSION 3.0.2\n"
+        "  URL https://github.com/richgel999/miniz\n"
+        "  FILES external/miniz/LICENSE\n"
+        "  COVERS external/miniz\n"
+        ")\n"
+    )
+
+
 def test_every_signature_is_a_cs_command() -> None:
     assert gersemi_cscmake.command_definitions
     assert all(name.startswith("cs_") for name in gersemi_cscmake.command_definitions)

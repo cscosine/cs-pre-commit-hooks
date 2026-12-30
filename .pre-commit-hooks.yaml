@@ -1,6 +1,6 @@
 # The hooks of cscosine, for the .pre-commit-config.yaml of a project:
 #   - repo: https://github.com/cscosine/cs-pre-commit-hooks
-#     rev: v1.0.0
+#     rev: v1.1.0
 #     hooks:
 #       - id: gersemi-cscmake
 #       - id: cscmake-lint

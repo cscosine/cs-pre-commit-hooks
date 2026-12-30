@@ -69,6 +69,10 @@ command_definitions = {
         "options": ["DEFAULT"],
         "one_value_keywords": ["COMPONENT"],
     },
+    "cs_install_license": {
+        "one_value_keywords": ["THIRD_PARTY", "SPDX", "VERSION", "URL"],
+        "multi_value_keywords": ["FILES", "COVERS"],
+    },
     "cs_target_check_installed_headers": {
         "front_positional_arguments": ["target"],
         "multi_value_keywords": ["COMPILE_PROFILES"],
@@ -94,7 +98,7 @@ command_definitions = {
     "cs_target_use_compile_profiles": {"front_positional_arguments": ["target"]},
     "cs_deployment": {
         "front_positional_arguments": ["name"],
-        "one_value_keywords": ["DESTINATION", "MSVC_RUNTIME"],
+        "one_value_keywords": ["DESTINATION", "MSVC_RUNTIME", "LICENSES", "OWN_LICENSE"],
         "multi_value_keywords": [
             "TARGETS",
             "PLUGINS",
