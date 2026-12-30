@@ -60,6 +60,25 @@ def test_the_coverage_minimums_of_the_project_are_keywords(tmp_path: Path) -> No
     )
 
 
+def test_the_target_settings_of_the_project_are_keywords(tmp_path: Path) -> None:
+    (tmp_path / ".gersemirc").write_text(GERSEMIRC, encoding="utf-8")
+    (tmp_path / "CMakeLists.txt").write_text(
+        "cs_initialize_project(NAMESPACE cstest DEFAULT_CONFIG Debug Release Paranoid Coverage Sanitize "
+        "INSTALL_RPATH OFF POSITION_INDEPENDENT_CODE OFF)\n",
+        encoding="utf-8",
+    )
+    result = _gersemi(tmp_path, "-i", "CMakeLists.txt")
+    assert result.returncode == 0, result.stderr
+    assert (tmp_path / "CMakeLists.txt").read_text(encoding="utf-8") == (
+        "cs_initialize_project(\n"
+        "  NAMESPACE cstest\n"
+        "  DEFAULT_CONFIG Debug Release Paranoid Coverage Sanitize\n"
+        "  INSTALL_RPATH OFF\n"
+        "  POSITION_INDEPENDENT_CODE OFF\n"
+        ")\n"
+    )
+
+
 def test_every_signature_is_a_cs_command() -> None:
     assert gersemi_cscmake.command_definitions
     assert all(name.startswith("cs_") for name in gersemi_cscmake.command_definitions)

@@ -18,6 +18,7 @@ command_definitions = {
             "BASED_ON",
             "POSTFIX",
             "INSTALL_RPATH",
+            "POSITION_INDEPENDENT_CODE",
             "VERSION_COMPATIBILITY",
             "COVERAGE_MINIMUM_LINES",
             "COVERAGE_MINIMUM_BRANCHES",
